@@ -25,7 +25,7 @@
             </select>
             <button @click="reinitialiser">Réinitialiser</button>
         </div>
-        <p>{{ produitsFiltres.length }} produit(s) sur {{ produits.length }}</p>
+        <p class="compteur">{{ produitsFiltres.length }} produit(s) sur {{ produits.length }}</p>
         <div class="grille">
             <article v-for="p in produitsFiltres" :key="p.id" class="carte" :class="{ rupture: p.stock === 0 }">
                 <h2>{{ p.nom }}</h2>
@@ -36,7 +36,7 @@
                 <button :disabled="p.stock === 0" @click="ajouter(p)">Ajouter au panier</button>
             </article>
         </div>
-        <p v-if="produitsFiltres.length === 0">Aucun produit ne correspond à ces filtres.</p>
+        <p v-if="produitsFiltres.length === 0" class="message-vide">Aucun produit ne correspond à ces filtres.</p>
         <section class="panier">
             <h2> Panier : {{ panier.length }} article(s)</h2>
             <p>Total : {{ total }} DH</p>

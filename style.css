@@ -1,50 +1,230 @@
-
-body {
-  font-family: system-ui, sans-serif;
-  margin: 0;
-  color: #1f2430;
-  background: #f6f7f9;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-main {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 1rem;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    color: #263238;
+    line-height: 1.6;
+}
+
+#app {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+h1 {
+    text-align: center;
+    color: #1d3557;
+    font-size: 32px;
+    margin-bottom: 30px;
 }
 
 .filtres {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+input,
+select {
+    padding: 11px 14px;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+input[type="search"] {
+    flex: 1;
+    min-width: 180px;
+}
+
+select {
+    min-width: 150px;
+    background-color: white;
+}
+
+input:focus,
+select:focus {
+    border-color: #2878d0;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2878d0;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #1d5fa8;
+}
+
+button:disabled {
+    background-color: #b8bec5;
+    cursor: not-allowed;
+}
+
+.compteur {
+    margin-bottom: 20px;
+    color: #64748b;
+    font-size: 14px;
 }
 
 .grille {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
 }
 
 .carte {
-  background: #fff;
-  border-radius: 0.75rem;
-  padding: 1rem;
-  border: 2px solid transparent;
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.carte.rupture {
-  border-color: #c62828;
-  background: #fdf3f3;
+.carte:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.10);
+}
+
+.carte h2 {
+    color: #1d3557;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.carte p {
+    margin-bottom: 8px;
+    color: #596579;
+    font-size: 14px;
 }
 
 .prix {
-  font-size: 1.3rem;
-  font-weight: bold;
+    color: #2878d0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.carte.rupture {
+    border: 1px solid #e5a0a0;
+    background-color: #fff8f8;
+}
+
+.carte.rupture p {
+    color: #c0392b;
+}
+
+.message-vide {
+    text-align: center;
+    padding: 25px;
+    margin-top: 20px;
+    background-color: white;
+    color: #c0392b;
+    border-radius: 8px;
+    border: 1px dashed #e5a0a0;
 }
 
 .panier {
-  background: #e8f5ee;
-  border-radius: 0.75rem;
-  padding: 1rem;
-  margin-top: 1rem;
+    background-color: white;
+    padding: 25px;
+    margin-top: 35px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.panier h2 {
+    color: #1d3557;
+    margin-bottom: 15px;
+}
+
+.panier p {
+    margin-bottom: 10px;
+}
+
+.panier strong {
+    color: #2878d0;
+}
+
+.livraison {
+    color: #198754;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.panier button {
+    margin-top: 15px;
+    background-color: #dc3545;
+}
+
+.panier button:hover {
+    background-color: #b02a37;
+}
+
+@media (max-width: 900px) {
+    .grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    #app {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .filtres {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    input[type="search"],
+    select,
+    .filtres button {
+        width: 100%;
+    }
+
+    .grille {
+        grid-template-columns: 1fr;
+    }
+
+    .carte {
+        padding: 18px;
+    }
 }
