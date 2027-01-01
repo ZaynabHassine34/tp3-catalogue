@@ -10,8 +10,19 @@
 <body>
     <main id="app">
         <h1>{{ titre }}</h1>
+        <div class="filtres">
+            <input v-model="recherche" type="search" placeholder="Rechercher" aria-label="Rechercher">
+            <select v-model="categorie" aria-label="Catégorie">
+                <option value="toutes">Toutes les catégories</option>
+                <option value="Informatique">Informatique</option>
+                <option value="Audio">Audio</option>
+                <option value="Accessoires">Accessoires</option>
+            </select>
+            <label><input v-model="enStock" type="checkbox"> En stock uniquement</label>
+        </div>
+        <p>{{ produitsFiltres.length }} produit(s) sur {{ produits.length }}</p>
         <div class="grille">
-            <article v-for="p in produits" :key="p.id" class="carte" :class="{ rupture: p.stock === 0 }">
+            <article v-for="p in produitsFiltres" :key="p.id" class="carte" :class="{ rupture: p.stock === 0 }">
                 <h2>{{ p.nom }}</h2>
                 <p>{{ p.categorie }}</p>
                 <p class="prix">{{ p.prix }} DH</p>
@@ -19,6 +30,7 @@
                 <p v-else>Rupture de stock</p>
             </article>
         </div>
+        <p v-if="produitsFiltres.length === 0">Aucun produit ne correspond à ces filtres.</p>
     </main>
     <script>
         Vue.createApp({
@@ -36,8 +48,21 @@
                         { id: 8, nom: 'Microphone USB', categorie: 'Audio', prix: 350, stock: 10 },
                         { id: 9, nom: 'Support ordinateur', categorie: 'Accessoires', prix: 200, stock: 7 }
                     ],
+                    recherche: '',
+                    categorie: 'toutes',
+                    enStock: false,
                 };
             },
+            computed: {
+                produitsFiltres() {
+                    return this.produits.filter(p => {
+                        const okNom = p.nom.toLowerCase().includes(this.recherche.toLowerCase());
+                        const okCategorie = this.categorie === 'toutes' || p.categorie === this.categorie;
+                        const okStock = !this.enStock || p.stock > 0;
+                        return okNom && okCategorie && okStock;
+                    });
+                }
+            }
         }).mount('#app');
     </script>
 </body>
